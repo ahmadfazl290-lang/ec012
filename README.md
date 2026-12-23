@@ -1,30 +1,27 @@
 # ئابووری ١٢ — Economy012 V2.0 · Cloud Sync + PWA
 
-وەشانی ٢ · 2026-12-23
+وەشانی ٢ · 2026-12-23 · چاککردنی ڕێڕەوی Deploy بۆ ec012
 
 ناوەڕۆکی فێرکاری، کۆدی FSRS-5، ناسنامەی کارتەکان، دیزاین و ڕێکخستنی PWA ـی وەشانی ١ پارێزراون. تەنها خاڵی هەڵگرتنی داتای پێشوو بە Cloud Sync پەیوەست کراوە و بەشی هەژمار و بنکەداتا زیاد کراون.
-
-> ئەم پاکێجە بۆ پرۆژەی نوێ بە ناوی `economy012-v2` ئامادە کراوە؛ تەنها ناوی Worker و ڕێنمایی دامەزراندن گۆڕاون. ناوی نمایشی «ئابووری ١٢»، کۆدی پلاتفۆرم و فایلەکانی تر نەگۆڕاون.
 
 ## ١. بارکردن — پێویستت بە زانینی کۆدنوسین نییە
 
 1. ZIP ـەکە Extract All بکە. خودی ZIP بار مەکە.
-2. لە https://github.com/ Repository ـێکی نوێ بە ناوی `economy012-v2` دروست بکە.
-3. Add file → Upload files. فۆڵدەرەکانی `public` و `src` و فایلەکەی `wrangler.jsonc` بە هەمان پێکهاتە بار بکە. `README.md` و `tests` ئیختیارین؛ ئەگەر هەموویان بار بکەیت هیچ کێشەیەک نییە.
-4. Commit changes لە برانچی `main` بکە. پرۆژە و داتای کۆنەکە مەسڕەوە.
-5. لە https://dash.cloudflare.com/ Worker ـێکی نوێ بە ناوی `economy012-v2` دروست بکە و بە Repository ـی نوێی GitHub ـەوە بیبەستە → Settings → Build/Builds.
+2. لە https://github.com/ هەمان Repository ـی پەیوەست بە Worker ـی `ec012` بکەرەوە. هیچ پرۆژە یان بنکەداتایەک مەسڕەوە.
+3. Add file → Upload files. فۆڵدەری `public` و فایلەکانی `worker.js` و `wrangler.jsonc` بە هەمان پێکهاتە بار بکە. `README.md` و `tests` ئیختیارین؛ ئەگەر هەموویان بار بکەیت هیچ کێشەیەک نییە. فایلەکان لە ڕەگی Repository بار بکە، نەک لە فۆڵدەرێکی زیادە.
+4. Commit changes لە برانچی `main` بکە.
+5. لە https://dash.cloudflare.com/ بچۆ Workers & Pages → ec012 → Settings → Build. ئەم ڕێکخستنانە بەکاربهێنە:
    - Build command: بەتاڵ
    - Deploy command: `npx wrangler deploy`
    - Root directory: `/` (ڕەگی Repository)
    - Production branch: `main`
-6. دوای Commit، لە Deployments سەرکەوتنی Deploy بپشکنە. ئەگەر پێویست بوو Retry deployment بکە.
-7. ناونیشانی HTTPS ـی نوێی پلاتفۆرمەکەت بکەرەوە. پاشان `/api/health` لە کۆتایی ناونیشان زیاد بکە. ئەگەر `{"ok":true,"version":2}` پیشان درا، Worker و بنکەداتاکە و خشتەکان بەردەستن. ئەمە تەنها پشکنینی سەرەتاییە؛ پشکنینی هەژمار و هەماهەنگی لە هەنگاوی ٣ جێبەجێ بکە.
+6. Save بکە و Deploy دووبارە بکەوە و لە Deployments سەرکەوتنی Deploy بپشکنە. ئەگەر پێویست بوو Retry deployment بکە.
+7. ناونیشانی HTTPS ـی Worker ـی نوێ بکەرەوە. پاشان `/api/health` لە کۆتایی ناونیشان زیاد بکە. ئەگەر `{"ok":true,"version":2}` پیشان درا، Worker و بنکەداتاکە و خشتەکان بەردەستن. ئەمە تەنها پشکنینی سەرەتاییە؛ پشکنینی هەژمار و هەماهەنگی لە هەنگاوی ٣ جێبەجێ بکە.
 
 ```text
-economy012-v2/                  (Repository ـی نوێ)
+ec012/                  (Repository ـی نوێ)
 ├── wrangler.jsonc
-├── src/
-│   └── worker.js               (API + D1)
+├── worker.js                   (API + D1)
 ├── public/
 │   ├── index.html              (پلاتفۆرم و Cloud Sync)
 │   ├── manifest.webmanifest
@@ -43,13 +40,13 @@ economy012-v2/                  (Repository ـی نوێ)
 Wrangler 4.45.0+ پشتگیری دروستکردنی ئۆتۆماتیکی D1 دەکات. فایلەکە بۆ ئەو شێوازە ڕێکخراوە، بەڵام هەژماری Build ـەکەت دەبێت مۆڵەتی دروستکردنی D1 ـی هەبێت. ئەگەر مۆڵەت نییە یان Deploy سەرکەوتوو نەبوو، Log ـەکە بپشکنە:
 
 - ڕێگای یەکەم: Cloudflare → My Profile → API Tokens؛ مۆڵەتی پێویستی D1 بۆ Build token ڕێک بخە و Deploy دووبارە بکەوە. بۆ ئەوەی مۆڵەتەکان بە سنوورداری دروست بدرێن، ئەگەر دڵنیا نیت وێنەی هەڵەکە بنێرە. هیچ Token یان وشەی نهێنییەک بڵاو مەکەوە.
-- ڕێگای دووەم (تەنها ئەگەر بنکەداتای سەرەتایی دروست نەبووە): Cloudflare Dashboard → Storage & Databases → D1 → Create database بە ناوی `economy012-v2-progress`. لە پەڕەی بنکەداتاکە Database ID کۆپی بکە و لە `wrangler.jsonc` بەشی `d1_databases` بەم شێوەیە ڕێک بخە:
+- ڕێگای دووەم (تەنها ئەگەر بنکەداتای سەرەتایی دروست نەبووە): Cloudflare Dashboard → Storage & Databases → D1 → Create database بە ناوی `ec012-progress`. لە پەڕەی بنکەداتاکە Database ID کۆپی بکە و لە `wrangler.jsonc` بەشی `d1_databases` بەم شێوەیە ڕێک بخە:
 
 ```json
 "d1_databases": [
   {
     "binding": "DB",
-    "database_name": "economy012-v2-progress",
+    "database_name": "ec012-progress",
     "database_id": "DATABASE-ID-FROM-YOUR-DASHBOARD"
   }
 ]
@@ -59,10 +56,16 @@ Wrangler 4.45.0+ پشتگیری دروستکردنی ئۆتۆماتیکی D1 د�
 - خشتەکانی D1 لە یەکەم بانگکردنی API خۆکارانە دروست دەکرێن؛ SQL ـی دەستی پێویست نییە.
 - ڕێنمایی فەرمی: https://developers.cloudflare.com/changelog/post/2025-10-24-automatic-resource-provisioning/ و https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
 
+## گواستنەوە لە پرۆژەی کۆن بۆ نوێ
+
+- ئەم پاکێجە بۆ Worker ـێکی سەربەخۆی نوێ ڕێکخراوە. ناونیشانی نوێ و بنکەداتای نوێ (بە شێوازی ئاسایی) دەبێت؛ هیچ داتایەکی کۆن بە خۆکاری ناگوازرێتەوە.
+- پێش گۆڕینی ناونیشان، لە پلاتفۆرمی کۆن کۆپی پێشکەوتن دابگرە. پلاتفۆرمی کۆن و بنکەداتاکەی مەسڕەوە. لە پرۆژەی نوێ، هاوردەی کۆپییەکە و هەژمارسازی لە هەژمارێکی تاقیکردنەوەدا پشتڕاست بکەرەوە.
+- ئەگەر پێویستت بە هەمان ناونیشان یان داتای هەژمارە کۆنەکان هەیە، پێش بڵاوکردنەوە گواستنەوەی بنکەداتا/ناونیشان بە جیاوازی ڕێک بخە.
+
 ## ٢. ڕێنمایی قوتابی
 
-- ئەم وەشانە بۆ پرۆژەی نوێیە و ناونیشان و بنکەداتای جیاوازی دەبێت. داتای ناوخۆیی و هەژمارەکانی ناونیشانی کۆن خۆکارانە ناگوازرێنەوە. ئەگەر پێشکەوتنی پێشوو هەیە، لە پلاتفۆرمی کۆن کۆپی پێشکەوتن دابگرە و لە نوێیەکە هاوردەی بکە؛ کۆپییەکی تەواو ئەگەر بەردەستە بەکاربهێنە، یان هەناردە/هاوردەی فلاشکارد بۆ داتای فلاشکارد. پێش دروستکردنی هەژماری نوێ، پێشکەوتنی هاوردەکراو بپشکنە و پرۆژەی کۆن مەسڕەوە. ئەم گواستنەوەیە لە دوو ناونیشانی زیندوو تاقی نەکراوەتەوە.
-- لە سەرەوە، دوگمەی ئایکۆنی کلاود «هەژمار» → دروستکردنی هەژمار و پاراستنی پێشکەوتن. داتای بەردەست لە ناونیشانی نوێ (لەوانە هاوردەی پێشووتر) هەماهەنگ دەکرێت.
+- ئەگەر ناونیشان هەمان ناونیشانی پێشووە، قوتابی هەمان وێبگەڕ بەکاربهێنێت. ئەگەر ناونیشان نوێیە، سەرەتا کۆپی داتای پێشوو هاوردە بکات و گەڕانەوەی داتا پشتڕاست بکاتەوە.
+- لە سەرەوە، دوگمەی ئایکۆنی کلاود «هەژمار» → دروستکردنی هەژمار و پاراستنی پێشکەوتن. هەموو داتای پێشوو کە لەم وێبگەڕەدا هەیە هەماهەنگ دەکرێت.
 - کۆدی نهێنیی `ECO12-...` ـەکە کۆپی یان دابگرە و لە شوێنێکی پارێزراو هەڵیبگرە. کۆدەکە هەمان کاری وشەی نهێنی دەکات؛ بە هیچ کەسێکی مەدە.
 - لە مۆبایل/کۆمپیوتەرێکی تر، دوگمەی هەژمار → چوونە ژوورەوە بە هەمان کۆد. پێشکەوتن، ڕیزبەندی و کاتی پێداچوونەوە، فلاشکاردی دڵخواز، مێژوو، هەڵسەنگاندنەکان و داتای تاقیکردنەوە بە هەمان هەژمار دەگوازنەوە.
 - کاتی ئۆفلاین، گۆڕانکاری لەم ئامێرەدا هەڵدەگیرێت. کاتێک ئینتەرنێت هەبێت و ئەپەکە کراوە بێت، هەوڵی هەماهەنگی دەدرێت. پێش گۆڕینی ئامێر دڵنیابە «پێشکەوتن لە کلاود پارێزراوە» پیشان دەدرێت. ئەگەر پێویستە، «هەماهەنگی ئێستا» دابگرە.
@@ -99,8 +102,13 @@ Wrangler 4.45.0+ پشتگیری دروستکردنی ئۆتۆماتیکی D1 د�
 
 ## ٦. Technical verification
 
+- New-project edition: only the Wrangler Worker name and README setup/migration instructions were changed; application and test code remain byte-identical to the supplied V2 archive. No live deployment has been performed.
+
 - All original educational data, original CSS and original PWA script preserved exactly. Only original `save()` function extended with cloud notification; new account dialog and client code added. Existing FSRS engine and card IDs are unchanged.
 - Node syntax validation passed for all 4 inline scripts, service worker and backend.
 - `node tests/sync-test.mjs` passed against local SQLite-backed D1 adapter and simulated client DOM/IndexedDB: existing progress on account creation, exact restoration in another client, offline reconnect, non-overlapping edits, same-card conflict, sign-out and recovery, account isolation, unauthenticated access, cross-origin POST rejection, and revision-based stale write rejection.
 - This is not a real Cloudflare D1 deployment or real-browser test. The attempted browser navigation was blocked by the environment's browser policy. Actual device/PWA behavior, backups/imports, D1 permissions/provisioning, security review, performance, and production deployment remain to be verified. Use section 3 before release to students.
 - No Cloudflare/GitHub account changes were made. No production student data was accessed or transferred.
+
+
+Deploy fix: The original worker.js was moved to the repository root. Wrangler main now points to worker.js, Worker name is ec012, and the local test harness path was adjusted. The educational HTML and all public assets remain byte-for-byte unchanged. Existing D1 bindings, if any, must be preserved; do not create a replacement database for live student data.
