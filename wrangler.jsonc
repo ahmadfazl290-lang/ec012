@@ -3,7 +3,7 @@
   "compatibility_date": "2026-12-22",
   "main": "worker.js",
   "assets": {
-    "directory": "./public",
+    "directory": "./ec012-deploy-assets",
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*"
